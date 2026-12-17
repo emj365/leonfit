@@ -1,0 +1,23 @@
+# The legacy build dependencies need x86-64 and Ruby 2.3.
+FROM --platform=linux/amd64 ruby:2.3.8 AS build
+
+RUN curl -fsSL https://nodejs.org/dist/v8.17.0/node-v8.17.0-linux-x64.tar.xz | tar -xJ --strip-components=1 -C /usr/local && \
+    gem install bundler -v 2.1.4 --no-document && \
+    npm install -g grunt-cli@1.2.0 bower@1.8.8
+
+WORKDIR /usr/src/jekyllrb
+COPY Gemfile Gemfile.lock ./
+RUN ruby /usr/local/bundle/gems/bundler-2.1.4/exe/bundle install
+COPY package.json ./
+RUN npm install
+RUN mkdir app
+COPY bower.json .bowerrc ./
+RUN bower install --allow-root && mv app /tmp/app
+COPY . ./
+ENV GEM_PATH=/usr/local/bundle/ruby/2.3.0:/usr/local/bundle
+RUN sed -i 's/   1.10.6/   2.1.4/' Gemfile.lock && \
+    ln -s /usr/local/bundle/ruby/2.3.0/bin/sass /usr/local/bin/sass && \
+    mv /tmp/app/_bower_components app/_bower_components && grunt build
+
+FROM scratch AS dist
+COPY --from=build /usr/src/jekyllrb/dist/ /

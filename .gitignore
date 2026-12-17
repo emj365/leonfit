@@ -36,9 +36,9 @@ Thumbs.db
 
 # Ignore for Yeoman-Jekyll projects #
 app/_bower_components
-dist
 node_modules
 .tmp
+dist/
 
 # Ignore for RVM users #
 .ruby-version
@@ -46,3 +46,4 @@ node_modules
 .rvmrc
 
 project.sublime-workspace
+new_leonfit-backup.tar
