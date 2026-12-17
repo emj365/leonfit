@@ -1,6 +1,0 @@
-.git/
-dist/
-.dist-build.*/
-node_modules/
-.tmp/
-new_leonfit-backup.tar
