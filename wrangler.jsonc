@@ -1,6 +1,11 @@
 {
   "name": "leonfit",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "shanghai-personaltraining.com/*", "zone_name": "shanghai-personaltraining.com" },
+    { "pattern": "www.shanghai-personaltraining.com/*", "zone_name": "shanghai-personaltraining.com" }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "none",
