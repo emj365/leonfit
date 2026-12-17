@@ -42,11 +42,7 @@ jobs:
           cp -a dist delivery/dist
           cp wrangler.jsonc delivery/wrangler.jsonc
           git -C delivery add -A -f
-          if git -C delivery diff --cached --quiet; then
-            echo "Delivery files are unchanged."
-            exit 0
-          fi
           git -C delivery config user.name 'github-actions[bot]'
           git -C delivery config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C delivery commit -m "Build site from ${SOURCE_SHA}"
+          git -C delivery commit --allow-empty -m "Build site from ${SOURCE_SHA}"
           git -C delivery push origin HEAD:codex/cloudflare-dist
