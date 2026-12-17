@@ -3,6 +3,25 @@ layout: page
 title: Videos
 permalink: /videos.html
 videos:
+  - 277_1750693995.mp4
+  - 278_1750694033.mp4
+  - 279_1750694333.mp4
+  - 280_1750694437.mp4
+  - 281_1750694470.mp4
+  - 282_1750694749.mp4
+  - 283_1750694779.mp4
+  - 284_1750694806.mp4
+  - 285_1750694856.mp4
+  - 286_1750694934.mp4
+  - 287_1750694997.mp4
+  - 288_1750695085.mp4
+  - 289_1750695157.mp4
+  - 290_1750695224.mp4
+  - 291_1750731142.mp4
+  - 296_1750786422.mp4
+  - 297_1750786433.mp4
+  - 298_1750786458.mp4
+  - 300_1750787452.mp4
   - 00047.MTS.mp4
   - 00050.MTS.mp4
   - 00051.MTS.mp4
@@ -45,7 +64,7 @@ videos:
   {% for video in page.videos %}
   <div class="grid-item">
     <video controls preload="none">
-      <source src="http://oxxyqdivg.bkt.clouddn.com/{{video}}" type="video/mp4">
+      <source src="http://static.shanghai-personaltraining.com/{{video}}" type="video/mp4">
       Your browser does not support the video tag.
     </video>
   </div>
