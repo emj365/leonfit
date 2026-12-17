@@ -1,0 +1,57 @@
+name: Build and deploy website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy to Cloudflare after the build succeeds
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build site using the existing Dockerfile
+        run: |
+          docker build -t leonfit-build .
+          container_id=$(docker create leonfit-build)
+          trap 'docker rm -f "$container_id" >/dev/null 2>&1 || true' EXIT
+          mkdir -p dist
+          docker cp "$container_id:/usr/share/nginx/html/." dist/
+          test -f dist/index.html
+          test -f dist/404.html
+          printf '/ /index.html 200\n' > dist/_redirects
+
+      - name: Save build output for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: leonfit-dist
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Install Node.js for Wrangler
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy static files to Cloudflare Workers
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.175.0 deploy

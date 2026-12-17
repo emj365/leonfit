@@ -3,6 +3,8 @@
 # Ignore hidden folders #
 # This takes care of .tmp, .sass-cache, and many others #
 .*/
+!.github/
+!.github/workflows/
 
 # Ignore OS generated files #
 .DS_Store*
