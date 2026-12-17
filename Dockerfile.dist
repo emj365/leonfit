@@ -1,0 +1,9 @@
+# Reuse the locally preserved environment from the original production image.
+FROM new_leonfit:latest
+WORKDIR /usr/src/jekyllrb
+
+# Keep the original installed Bower dependencies, but replace the site sources.
+RUN mv app/_bower_components /tmp/leonfit-bower-components && \
+    rm -rf app .tmp dist
+COPY . .
+RUN mv /tmp/leonfit-bower-components app/_bower_components && grunt build
