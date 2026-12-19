@@ -3,6 +3,10 @@ name: Build and deliver website
 on:
   push:
     branches: [master]
+    paths-ignore:
+      - 'miniprogram/**'
+      - 'branding/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -18,6 +22,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Build the static site
         run: ./scripts/build-dist.sh
@@ -34,8 +40,15 @@ jobs:
         run: |
           set -eu
           git fetch origin master
-          if [ "$(git rev-parse FETCH_HEAD)" != "$SOURCE_SHA" ]; then
-            echo "A newer master commit exists; skipping this delivery."
+          if ! git merge-base --is-ancestor "$SOURCE_SHA" FETCH_HEAD; then
+            echo "The built commit is no longer on master; skipping this delivery."
+            exit 0
+          fi
+          if ! git diff --quiet "$SOURCE_SHA" FETCH_HEAD -- . \
+            ':(exclude,glob)miniprogram/**' \
+            ':(exclude,glob)branding/**' \
+            ':(exclude)README.md'; then
+            echo "A newer website change exists; skipping this delivery."
             exit 0
           fi
           git -C delivery rm -rq --ignore-unmatch .
