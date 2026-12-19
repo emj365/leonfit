@@ -43,62 +43,44 @@ videos:
 ---
 
 <style type="text/css">
-.grid .grid-item {
-  width: 50%;
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
 }
-
-@media (max-width: 480px) {
-  .grid .grid-item {
-    width: 100%;
-  }
+.video-card { min-width: 0; }
+.video-frame {
+  position: relative;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #161b18;
 }
-
-.grid .grid-item video {
-  padding-right: 1em;
-  padding-bottom: 3em;
+.video-frame video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video-caption { margin: 8px 0 0; color: #666; font-size: 13px; }
+@media (max-width: 600px) {
+  .video-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 </style>
 
-<div class="grid">
+<div class="video-grid">
   {% for video in page.videos %}
-  <div class="grid-item">
-    <video controls preload="none">
-      <source src="http://static.shanghai-personaltraining.com/{{video}}" type="video/mp4">
+  <div class="video-card">
+    <div class="video-frame">
+    <video controls playsinline preload="none" poster="/img/video-posters/{{video}}.jpg" aria-label="Training video {{ forloop.index }}">
+      <source src="https://static.shanghai-personaltraining.com/{{video}}" type="video/mp4">
       Your browser does not support the video tag.
     </video>
+    </div>
+    <p class="video-caption">Training video {{ forloop.index }}</p>
   </div>
   {% endfor %}
 </div>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk3Njc2MDA0/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk3MTI0ODIw/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2OTYxMDky/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2NjkyOTg4/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2NTY1MzYw/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2NTU4Mzgw/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2NTQ3MTky/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
-
-<p>
-<embed src="http://player.youku.com/player.php/sid/XNTk2NTQwNjky/v.swf" allowFullScreen="true" quality="high" width="480" height="400" align="middle" allowScriptAccess="always" type="application/x-shockwave-flash" />
-</p>
