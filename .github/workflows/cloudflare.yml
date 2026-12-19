@@ -67,30 +67,11 @@ jobs:
           git -C delivery push origin HEAD:codex/cloudflare-dist
           echo 'published=true' >> "$GITHUB_OUTPUT"
 
-      - name: Prepare GitHub Pages backup
-        if: steps.delivery.outputs.published == 'true'
-        run: python3 scripts/prepare-github-pages.py --output pages-site
-
-      - name: Save GitHub Pages delivery branch
-        if: steps.delivery.outputs.published == 'true'
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -eu
-          git -C delivery switch --orphan pages-backup
-          git -C delivery rm -rq --ignore-unmatch .
-          cp -a pages-site/. delivery/
-          git -C delivery add -A -f
-          git -C delivery commit -m "Build Pages backup from ${SOURCE_SHA}"
-          git -C delivery push --force origin HEAD:codex/github-pages
-
-      # GITHUB_TOKEN branch pushes do not trigger Pages' automatic branch build.
-      # Deploy the same prepared files explicitly instead.
       - name: Upload GitHub Pages site
         if: steps.delivery.outputs.published == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-site
+          path: dist
 
       - name: Deploy GitHub Pages backup
         id: pages

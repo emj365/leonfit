@@ -82,18 +82,17 @@ workflow uses `Dockerfile.dist` through `scripts/build-dist.sh`.
 
 #### GitHub Pages backup
 
-The same Actions build also publishes a backup at
-https://emj365.github.io/leonfit/. `scripts/prepare-github-pages.py` copies the
-generated site and prefixes root-relative HTML and CSS URLs with `/leonfit/`.
-It removes `CNAME` and Cloudflare routing files and adds `.nojekyll`; the
-Cloudflare `dist` is unchanged. External media keeps its existing CDN URLs.
+The same Actions build uploads `dist` directly to GitHub Pages using the official
+Pages artifact/deploy actions. No separate Pages delivery branch or URL rewriting
+is required. The backup is https://backup.shanghai-personaltraining.com/.
 
-Actions replaces `codex/github-pages` with the prepared files at its root and
-deploys those same files using the official Pages artifact/deploy actions.
-In **Settings → Pages → Build and deployment**, set **Source → GitHub Actions**.
-Leave the custom domain empty. Explicit deployment is necessary because branch
-pushes using `GITHUB_TOKEN` do not trigger an automatic Pages branch build.
-This backup still depends on the existing external video CDN.
+In **Settings → Pages → Build and deployment**, set **Source → GitHub Actions**
+and **Custom domain → backup.shanghai-personaltraining.com**. In Cloudflare DNS,
+add a **DNS only** CNAME `backup` pointing to `emj365.github.io`. Once GitHub has
+issued the certificate, enable **Enforce HTTPS**. The main website stays on
+Cloudflare. GitHub Actions deployments ignore the build's legacy `CNAME` file;
+the custom domain is managed in Pages settings. External videos keep using the
+existing CDN, so this backup also depends on that video service.
 
 ## Converting Videos
 
