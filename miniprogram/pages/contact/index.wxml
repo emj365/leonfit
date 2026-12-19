@@ -1,0 +1,8 @@
+<view class="screen"><view class="eyebrow">LET'S GET STARTED</view><view class="page-title">Get in touch.</view><view class="subtitle">Tell us about your goals and find the right training for you.</view>
+  <view class="contact-intro"><view class="intro-title">Your next step starts here.</view><view>We'd love to hear from you.</view></view>
+  <view class="card row" bindtap="call"><view><view class="label">PHONE</view><view class="value">{{contact.phone}}</view></view><text class="arrow">↗</text></view>
+  <view class="card row" data-field="wechat" bindtap="copy"><view><view class="label">WECHAT · TAP TO COPY</view><view class="value">{{contact.wechat}}</view></view><text class="arrow">↗</text></view>
+  <view class="card row" data-field="email" bindtap="copy"><view><view class="label">EMAIL · TAP TO COPY</view><view class="value email">{{contact.email}}</view></view><text class="arrow">↗</text></view>
+  <view class="card"><view class="label">ADDRESS</view><view class="address">{{contact.address}}</view></view>
+  <view class="icp">{{contact.icp}}</view>
+</view>

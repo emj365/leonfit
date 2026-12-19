@@ -1,0 +1,6 @@
+<view class="screen"><view class="eyebrow">WATCH &amp; MOVE</view><view class="page-title">Training videos.</view><view class="subtitle">Choose a video to watch.</view>
+  <video wx:if="{{selected}}" class="player" src="{{selected.url}}" controls="true" autoplay="true" object-fit="contain" />
+  <view wx:else class="placeholder"><view class="play-icon">▶</view><view>Select a video below</view></view>
+  <view class="section-title">Video collection <text class="muted">{{videos.length}} videos</text></view>
+  <view wx:for="{{videos}}" wx:key="url" class="video-row" data-index="{{index}}" bindtap="select"><view class="play-small">▶</view><view class="video-name">{{item.name}}</view><text class="arrow">↗</text></view>
+</view>

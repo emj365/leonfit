@@ -85,3 +85,7 @@ workflow uses `Dockerfile.dist` through `scripts/build-dist.sh`.
 ```bash
 for f in 000*.MTS; HandBrakeCLI -i $f -o $f.mp4 -Z 'Legacy/iPhone & iPod touch';
 ```
+
+### 微信小程序
+
+原生小程序在 [miniprogram](miniprogram/) 目录，导入微信开发者工具即可预览。网站构建会从同一份网站内容生成小程序数据，并随网站一起发布；小程序同时包含离线内容快照。首次导入、域名配置和更新随包快照的步骤见 [小程序说明](miniprogram/README.md)。

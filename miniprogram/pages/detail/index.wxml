@@ -1,0 +1,9 @@
+<view class="screen" wx:if="{{page}}"><view class="eyebrow">LEON PERSONAL TRAINING</view><view class="page-title">{{page.title}}</view>
+  <view wx:for="{{page.blocks}}" wx:key="index" wx:for-item="block">
+    <view wx:if="{{block.type === 'heading'}}" class="article-heading">{{block.text}}</view>
+    <view wx:elif="{{block.type === 'text'}}" class="article-text">{{block.text}}</view>
+    <view wx:elif="{{block.type === 'bullet'}}" class="article-bullet">•  {{block.text}}</view>
+    <image wx:elif="{{block.type === 'image'}}" class="article-image" src="{{block.url}}" mode="widthFix" lazy-load="true" data-url="{{block.url}}" bindtap="preview" />
+  </view>
+  <view class="contact-card"><view class="contact-title">Ready to get started?</view><view class="contact-subtitle">Talk to us about your goals.</view><view class="button" bindtap="contact">Get in touch  ↗</view></view>
+</view>

@@ -1,0 +1,5 @@
+<view class="screen"><view class="eyebrow">MOVE WITH PURPOSE</view><view class="page-title">Find your training.</view><view class="subtitle">Explore our personal training and martial arts programs.</view>
+  <view wx:for="{{groupsWithTitles}}" wx:key="label" wx:for-item="group"><view class="section-title">{{group.label}}</view>
+    <view wx:for="{{group.pages}}" wx:key="id" wx:for-item="service" class="card row" data-id="{{service.id}}" bindtap="detail"><view class="service-title">{{service.title}}</view><text class="arrow">↗</text></view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="screen"><view class="eyebrow">THE LEON FITNESS COMMUNITY</view><view class="page-title">Moments in motion.</view><view class="subtitle">A glimpse into our training and community.</view>
+  <view class="card row video-link" bindtap="videos"><view><view class="video-title">Watch training videos</view><view class="muted">Explore our video collection</view></view><text class="arrow">↗</text></view>
+  <view class="section-title">Photo gallery <text class="muted">{{images.length}} photos</text></view>
+  <view class="image-grid"><image wx:for="{{visible}}" wx:key="*this" src="{{item}}" mode="aspectFill" lazy-load="true" data-url="{{item}}" bindtap="preview" /></view>
+  <view wx:if="{{images.length > visible.length}}" class="load" bindtap="more">Load more photos ↓</view>
+</view>

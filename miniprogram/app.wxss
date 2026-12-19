@@ -1,0 +1,16 @@
+page { background: #f6f5f0; color: #17221e; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-size: 28rpx; }
+view, text, image { box-sizing: border-box; }
+.screen { padding: 36rpx 32rpx 72rpx; }
+.eyebrow { color: #27805b; font-size: 21rpx; font-weight: 700; letter-spacing: 3rpx; text-transform: uppercase; }
+.page-title { font-size: 54rpx; font-weight: 700; line-height: 1.15; margin: 12rpx 0 18rpx; }
+.subtitle { color: #68766e; font-size: 27rpx; line-height: 1.6; }
+.section-title { font-size: 36rpx; font-weight: 700; margin: 46rpx 0 20rpx; }
+.card { background: #fff; border-radius: 22rpx; padding: 28rpx; margin-top: 20rpx; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 20rpx; }
+.arrow { color: #28805c; font-size: 36rpx; }
+.muted { color: #718078; font-size: 24rpx; }
+.button { display: inline-block; background: #c8ed80; border-radius: 50rpx; color: #18251d; font-size: 25rpx; font-weight: 700; padding: 20rpx 30rpx; }
+.secondary { background: #e8efe9; color: #226d50; }
+.image-grid { display: flex; flex-wrap: wrap; gap: 8rpx; }
+.image-grid image { width: calc((100% - 16rpx) / 3); height: 216rpx; background: #e5e9e1; border-radius: 8rpx; }
+.load { text-align: center; color: #226d50; font-weight: 600; padding: 34rpx; }

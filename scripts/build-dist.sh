@@ -14,6 +14,7 @@ docker build -f Dockerfile.dist --target dist --output "type=local,dest=$work_di
 test -s "$work_dir/dist/index.html"
 test -s "$work_dir/dist/404.html"
 printf '/ /index.html 200\n' > "$work_dir/dist/_redirects"
+python3 "$root/scripts/generate-miniprogram-content.py" --dist "$work_dir/dist"
 
 if [[ -e dist ]]; then
   mv dist "$work_dir/previous-dist"

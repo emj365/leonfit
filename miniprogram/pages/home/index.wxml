@@ -1,0 +1,19 @@
+<view class="hero">
+  <image class="hero-image" src="/assets/poster.jpg" mode="aspectFill" />
+  <view class="hero-overlay"></view>
+  <view class="hero-copy"><view class="hero-kicker">LEON PERSONAL TRAINING · SHANGHAI</view><view class="hero-title"><view>Your goals.</view><view>Our priority.</view></view><view class="hero-subtitle">Personal training, wherever you are.</view><view class="hero-button" bindtap="training">Explore training  ↗</view></view>
+</view>
+<view class="screen home-body">
+  <view class="eyebrow">A PERSONAL APPROACH</view><view class="page-title">Fitness made for you.</view>
+  <view class="subtitle">{{intro}}</view>
+  <view class="text-link" data-id="index" bindtap="detail">Discover our story  →</view>
+  <view class="section-title">Find your way to train</view>
+  <view class="feature-grid">
+    <view class="feature" data-id="personal-training" bindtap="detail"><view class="feature-number">01</view><view class="feature-title"><view>Personal</view><view>Training</view></view><view class="feature-arrow">↗</view></view>
+    <view class="feature light" data-id="kickboxing" bindtap="detail"><view class="feature-number">02</view><view class="feature-title"><view>Kickboxing</view><view>&amp; more</view></view><view class="feature-arrow">↗</view></view>
+  </view>
+  <view class="section-title">Get to know Leon</view>
+  <view class="profile card" data-id="trainer" bindtap="detail"><image src="/assets/leon.jpg" mode="aspectFill"/><view><view class="eyebrow">YOUR TRAINER</view><view class="profile-title">Experience that moves you.</view><view class="text-link">Meet the team  →</view></view></view>
+  <view class="card row" bindtap="videos"><view><view class="card-title">Training videos</view><view class="muted">See Leon Fitness in action</view></view><text class="arrow">↗</text></view>
+  <view class="card row" bindtap="contact"><view><view class="card-title">Let's get started</view><view class="muted">Get in touch with Leon</view></view><text class="arrow">↗</text></view>
+</view>

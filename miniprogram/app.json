@@ -1,0 +1,14 @@
+{
+  "pages": ["pages/home/index", "pages/services/index", "pages/gallery/index", "pages/contact/index", "pages/detail/index", "pages/videos/index"],
+  "window": { "navigationBarTitleText": "Leon Fitness", "navigationBarBackgroundColor": "#17221e", "navigationBarTextStyle": "white", "backgroundColor": "#f6f5f0" },
+  "tabBar": {
+    "color": "#77827b", "selectedColor": "#226d50", "backgroundColor": "#ffffff", "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "Home" },
+      { "pagePath": "pages/services/index", "text": "Training" },
+      { "pagePath": "pages/gallery/index", "text": "Gallery" },
+      { "pagePath": "pages/contact/index", "text": "Contact" }
+    ]
+  },
+  "style": "v2", "sitemapLocation": "sitemap.json"
+}
